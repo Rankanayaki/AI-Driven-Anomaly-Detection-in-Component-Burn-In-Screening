@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Component Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>
+        {% if component %}
+            Edit Component
+        {% else %}
+            Add New Component
+        {% endif %}
+    </h2>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="component_name"
+            placeholder="Component Name"
+            value="{{ component.component_name if component else '' }}"
+            required
+        >
+
+        <input
+            type="text"
+            name="part_number"
+            placeholder="Part Number"
+            value="{{ component.part_number if component else '' }}"
+            required
+        >
+
+        <input
+            type="text"
+            name="manufacturer"
+            placeholder="Manufacturer"
+            value="{{ component.manufacturer if component else '' }}"
+            required
+        >
+
+        <input
+            type="text"
+            name="category"
+            placeholder="Category"
+            value="{{ component.category if component else '' }}"
+            required
+        >
+
+        <textarea
+            name="description"
+            placeholder="Component Description"
+            rows="4"
+            style="width:90%; padding:12px;"
+        >{{ component.description if component else '' }}</textarea>
+
+        <br><br>
+
+        <button type="submit">
+            {% if component %}
+                Update Component
+            {% else %}
+                Save Component
+            {% endif %}
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('components') }}">Back to Components</a>
+
+</div>
+
+</body>
+</html>

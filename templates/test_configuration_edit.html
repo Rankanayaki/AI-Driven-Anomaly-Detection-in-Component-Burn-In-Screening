@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Burn-In Test Configuration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+
+    <h2>Edit Burn-In Test Configuration</h2>
+
+    <form method="POST">
+
+        <input type="text"
+               name="test_name"
+               placeholder="Test Name"
+               value="{{ test.test_name }}"
+               required>
+
+        <label>Select Component</label>
+
+        <select name="component_id" required
+                style="width:90%; padding:12px; margin:10px 0;">
+
+            {% for component in components %}
+            <option value="{{ component.id }}"
+                {% if component.id == test.component_id %}selected{% endif %}>
+                {{ component.component_name }} - {{ component.part_number }}
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <input type="number"
+               name="temperature"
+               placeholder="Temperature (°C)"
+               step="0.1"
+               value="{{ test.temperature }}"
+               required>
+
+        <input type="number"
+               name="duration"
+               placeholder="Duration (Hours)"
+               step="0.1"
+               value="{{ test.duration }}"
+               required>
+
+        <input type="number"
+               name="voltage"
+               placeholder="Voltage (V)"
+               step="0.01"
+               value="{{ test.voltage }}"
+               required>
+
+        <textarea name="description"
+                  placeholder="Test Description"
+                  rows="4"
+                  style="width:90%; padding:12px;">{{ test.description or '' }}</textarea>
+
+        <br><br>
+
+        <button type="submit">Update Test Configuration</button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('test_configurations') }}">
+        Back to Test Configurations
+    </a>
+
+</div>
+</body>
+</html>

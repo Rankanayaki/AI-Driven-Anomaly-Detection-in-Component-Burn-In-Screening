@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>Welcome, {{ username }}!</h2>
+
+        <h3>AI-Driven Anomaly Detection</h3>
+
+        <p>Role: {{ role }}</p>
+
+        <h3>User Dashboard</h3>
+
+        <p>You have successfully logged in.</p>
+
+        {% if role == "Admin" %}
+            <a href="{{ url_for('admin_dashboard') }}">
+                Admin Panel
+            </a>
+        {% else %}
+            <p>Tester Access</p>
+        {% endif %}
+
+        <br><br>
+
+        <a href="{{ url_for('logout') }}">Logout</a>
+
+    </div>
+
+</body>
+</html>

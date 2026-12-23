@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Component Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container" style="width: 80%;">
+
+    <h2>Component Management</h2>
+
+    <p>Manage Electronic Components</p>
+
+    <a href="{{ url_for('add_component') }}">
+        <button type="button">+ Add New Component</button>
+    </a>
+
+    <br><br>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+
+        <tr>
+            <th>ID</th>
+            <th>Component Name</th>
+            <th>Part Number</th>
+            <th>Manufacturer</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for component in components %}
+        <tr>
+            <td>{{ component.id }}</td>
+            <td>{{ component.component_name }}</td>
+            <td>{{ component.part_number }}</td>
+            <td>{{ component.manufacturer }}</td>
+            <td>{{ component.category }}</td>
+            <td>{{ component.description }}</td>
+
+            <td>
+                <a href="{{ url_for('edit_component', component_id=component.id) }}">
+                    Edit
+                </a>
+
+                <form method="POST"
+                      action="{{ url_for('delete_component', component_id=component.id) }}"
+                      onsubmit="return confirm('Are you sure you want to delete?');">
+
+                    <button type="submit">Delete</button>
+
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="7">No components available.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="{{ url_for('admin_dashboard') }}">Back to Admin Dashboard</a>
+
+</div>
+
+</body>
+</html>
